@@ -1,5 +1,14 @@
 /* 阅读页交互：进度条 + 可缩放灯箱 */
 (function () {
+  // 图片编号角标：本地预览默认显示；线上域名自动隐藏；?no=0/1 可强制开关，右上角按钮可切换
+  var btn = document.getElementById('figNoToggle');
+  var local = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+  if (!local || /[?&]no=0(?:&|$)/.test(location.search)) document.body.classList.add('hide-fig-no');
+  if (/[?&]no=1(?:&|$)/.test(location.search)) document.body.classList.remove('hide-fig-no');
+  if (btn) btn.addEventListener('click', function () {
+    document.body.classList.toggle('hide-fig-no');
+  });
+
   var bar = document.getElementById('progress');
   function onScroll() {
     if (!bar) return;

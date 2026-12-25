@@ -21,6 +21,7 @@
   --accent: #587d99;
   --accent-deep: #3e5a70;
   --accent-soft: #a9c2d4;
+  --snow: #acdee8;
   --tint: #f1f7fa;
   --line: #dde6ec;
   --line-soft: #eaf0f4;
@@ -134,7 +135,8 @@ a { color: inherit; text-decoration: none; }
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 18px;
+  width: 86%;
   margin: 22px auto 13px;
   color: var(--accent-soft);
   font-family: var(--sans);
@@ -145,16 +147,18 @@ a { color: inherit; text-decoration: none; }
 .ch-orn::before,
 .ch-orn::after {
   content: "";
-  height: 1px;
-  width: 42px;
-  background: var(--line);
+  flex: 1;
+  height: 3px;
+  border-radius: 3px;
 }
+.ch-orn::before { background: linear-gradient(90deg, transparent, var(--snow)); }
+.ch-orn::after { background: linear-gradient(90deg, var(--snow), transparent); }
 .ch-orn-dot {
   display: block;
-  width: 5px;
-  height: 5px;
-  background: var(--accent-soft);
-  transform: rotate(45deg);
+  flex: none;
+  width: 30px;
+  height: 30px;
+  background: url("../brand/snowflake-orn.png") center / contain no-repeat;
 }
 .ch-meta {
   font-family: var(--sans);
@@ -170,9 +174,47 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- 图片块 ---------- */
 .fig {
+  position: relative;
   margin: 30px 0;
   text-align: center;
 }
+/* 图片编号角标：默认隐藏，?no=1 或点「编号」按钮后显示，用于裁切核对 */
+.fig-no {
+  display: block;
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  padding: 3px 9px;
+  border: 1px solid rgba(62, 90, 112, .18);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, .92);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: #5b6a78;
+  pointer-events: none;
+}
+body.hide-fig-no .fig-no { display: none; }
+.fig-no-toggle {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 80;
+  padding: 6px 12px;
+  border: 1px solid var(--accent-soft);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .94);
+  box-shadow: 0 4px 14px rgba(46, 72, 94, .14);
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: .08em;
+  color: var(--accent-deep);
+  cursor: pointer;
+}
+.fig-no-toggle:hover { background: var(--tint); }
+body.hide-fig-no .fig-no-toggle { color: var(--ink-3); border-color: var(--line); }
 /* 文字段之后接下一张图：多空一行，方便区分 */
 .body-text + .fig {
   margin-top: 60px;
@@ -252,18 +294,17 @@ a { color: inherit; text-decoration: none; }
   background: var(--accent);
 }
 
-/* 居中标语 / 摘句 */
+/* 结尾摘句：统一按普通正文排版，不加蓝色框 */
 .pull-quote {
-  margin: 2.2em 0;
-  padding: 1.35em 1em;
-  text-align: center;
-  font-size: 22px;
-  line-height: 1.85;
-  letter-spacing: .08em;
-  color: var(--accent-deep);
-  background: var(--tint);
-  border-top: 1px solid var(--line-soft);
-  border-bottom: 1px solid var(--line-soft);
+  margin: 0 0 1.45em;
+  padding: 0;
+  text-align: justify;
+  font-size: 21px;
+  line-height: 1.95;
+  letter-spacing: .03em;
+  color: var(--ink);
+  background: none;
+  border: 0;
 }
 
 /* 台词引用（后续章节用） */
@@ -279,20 +320,17 @@ a { color: inherit; text-decoration: none; }
 .quote p { margin: 0; }
 
 /* ---------- 章节尾 ---------- */
+.ch-foot { margin-top: 36px; }
+.ch-orn-end { margin: 0 auto 14px; }
 .ch-end {
   text-align: center;
   font-family: var(--sans);
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: .3em;
   text-indent: .3em;
-  color: var(--ink-3);
-  margin-bottom: 26px;
-}
-.ch-end::before,
-.ch-end::after {
-  content: "—";
-  margin: 0 10px;
-  color: var(--line);
+  color: var(--ink-2);
+  margin: 0;
+  padding: 0;
 }
 
 /* ---------- 三栏章节导航 ---------- */
@@ -302,14 +340,13 @@ a { color: inherit; text-decoration: none; }
   gap: 14px;
   margin-top: 8px;
   padding: 22px 0 4px;
-  border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   align-items: stretch;
 }
 .ch-nav-item {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 6px;
   min-width: 0;
   padding: 8px 12px;
@@ -345,7 +382,11 @@ a { color: inherit; text-decoration: none; }
   max-width: 100%;
 }
 .ch-nav-sub-ph { visibility: hidden; }
-.ch-nav-item.is-soon { opacity: .55; pointer-events: none; }
+/* 未开放导航：只用浅色区分，保持与可点栏完全相同的字体、字号与字重 */
+.ch-nav-item.is-soon { pointer-events: none; }
+.ch-nav-item.is-soon .ch-nav-en { color: var(--accent-soft); }
+.ch-nav-item.is-soon .ch-nav-zh { color: var(--ink-3); }
+.ch-nav-item.is-soon .ch-nav-sub { color: var(--ink-3); }
 
 /* ---------- 悬浮返回目录按钮 ---------- */
 .fab {
@@ -573,22 +614,30 @@ a { color: inherit; text-decoration: none; }
 }
 .toc-go { flex: none; color: var(--accent-soft); font-size: 16px; }
 
+/* ---------- 纯文字附录（如官方小说简写情节） ---------- */
+.appendix { margin: 64px 0 40px; padding: 28px 0 0; border-top: 1px solid var(--line); }
+.appendix .h2 { margin-top: 0; }
+.appendix-text { font-size: 18px; line-height: 1.9; letter-spacing: .02em; text-align: justify; }
+.appendix-text p { margin: 0 0 1.2em; }
+.appendix-text .quote { margin: 1.4em 0; font-size: 16px; }
+
 /* ---------- 响应式 ---------- */
 @media (max-width: 720px) {
   .topbar { padding: 12px 14px 0; }
   .article {
     margin: 10px 0 40px;
-    padding: 34px 26px 32px;
+    padding: 28px 20px 28px;
     border-radius: 0;
     box-shadow: none;
   }
-  .ch-title { font-size: 26px; }
-  .ch-title.title-long { font-size: 22px; letter-spacing: .05em; text-indent: .05em; }
+  .ch-title { font-size: 23px; }
+  .ch-title.title-long { font-size: 20px; letter-spacing: .05em; text-indent: .05em; }
   .ch-sub { font-size: 13.5px; }
-  .body-text { font-size: 20.5px; }
-  .lead::first-letter { font-size: 3em; }
-  .pull-quote { font-size: 20.5px; padding: 1.1em .6em; }
+  .body-text { font-size: 17px; line-height: 1.85; }
+  .pull-quote { font-size: 17px; line-height: 1.85; }
+  .lead::first-letter { font-size: 2.8em; }
   .fab { right: 14px; bottom: 16px; width: 42px; height: 42px; }
+  .fig-no-toggle { top: 8px; right: 8px; }
   .cover { margin: 10px 0 0; padding: 44px 20px 38px; border-radius: 0; border-left: 0; border-right: 0; }
   .cover-title { font-size: 30px; }
   .toc { padding: 0 12px; }
@@ -602,6 +651,12 @@ a { color: inherit; text-decoration: none; }
   .ch-nav-en { font-size: 12px; }
   .ch-nav-zh { font-size: 15px; }
   .ch-nav-sub { display: none; }
+  .fig { margin: 22px 0; }
+  .fig + .fig { margin-top: 22px; }
+  .body-text + .fig { margin-top: 40px; }
+  .appendix { margin: 44px 0 28px; }
+  .appendix-text { font-size: 16px; line-height: 1.85; }
+  .appendix-text .quote { font-size: 15px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
