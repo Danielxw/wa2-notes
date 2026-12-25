@@ -197,24 +197,6 @@ a { color: inherit; text-decoration: none; }
   pointer-events: none;
 }
 body.hide-fig-no .fig-no { display: none; }
-.fig-no-toggle {
-  position: fixed;
-  top: 12px;
-  right: 12px;
-  z-index: 80;
-  padding: 6px 12px;
-  border: 1px solid var(--accent-soft);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .94);
-  box-shadow: 0 4px 14px rgba(46, 72, 94, .14);
-  font-family: var(--sans);
-  font-size: 12px;
-  letter-spacing: .08em;
-  color: var(--accent-deep);
-  cursor: pointer;
-}
-.fig-no-toggle:hover { background: var(--tint); }
-body.hide-fig-no .fig-no-toggle { color: var(--ink-3); border-color: var(--line); }
 /* 文字段之后接下一张图：多空一行，方便区分 */
 .body-text + .fig {
   margin-top: 60px;
@@ -411,6 +393,46 @@ body.hide-fig-no .fig-no-toggle { color: var(--ink-3); border-color: var(--line)
   box-shadow: 0 10px 24px rgba(46, 72, 94, .22);
 }
 .fab svg { width: 20px; height: 20px; }
+.fab.is-open { background: var(--tint); border-color: var(--accent-soft); }
+.fab-menu {
+  position: fixed;
+  right: 22px;
+  bottom: 82px;
+  z-index: 85;
+  min-width: 168px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .97);
+  box-shadow: 0 10px 30px rgba(46, 72, 94, .18);
+  display: none;
+  font-family: var(--sans);
+}
+.fab-menu.open { display: block; }
+.fab-menu a,
+.fab-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: .06em;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.fab-menu a:hover,
+.fab-menu button:hover { background: var(--tint); color: var(--accent-deep); }
+.fab-menu a.is-disabled,
+.fab-menu button.is-disabled { opacity: .45; pointer-events: none; }
+.fab-menu-sep { height: 1px; margin: 5px 6px; background: var(--line-soft); }
+.fab-menu-hint { font-size: 11px; color: var(--ink-3); }
 
 /* ---------- 灯箱 ---------- */
 .lightbox {
@@ -424,58 +446,27 @@ body.hide-fig-no .fig-no-toggle { color: var(--ink-3); border-color: var(--line)
   padding: 32px;
   opacity: 0;
   visibility: hidden;
-  transition: opacity .22s ease;
+  transition: opacity .18s ease;
   cursor: zoom-out;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 .lightbox.open { opacity: 1; visibility: visible; }
 .lightbox img {
   max-width: 96vw;
-  max-height: 92vh;
+  max-height: 96vh;
   width: auto;
   height: auto;
   border-radius: 3px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
-  cursor: zoom-in;
   transform-origin: center center;
   touch-action: none;
   will-change: transform;
+  pointer-events: none;
 }
 .lightbox.is-zoomed { cursor: grab; }
 .lightbox.is-zoomed:active { cursor: grabbing; }
-.lightbox-hint {
-  position: absolute;
-  bottom: 14px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 2;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(16, 24, 32, .72);
-  font-family: var(--sans);
-  font-size: 12px;
-  letter-spacing: .12em;
-  color: rgba(255, 255, 255, .85);
-  white-space: nowrap;
-  pointer-events: none;
-}
-.lightbox-close {
-  position: absolute;
-  top: 18px;
-  right: 22px;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, .3);
-  color: #fff;
-  font-size: 22px;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 2;
-  cursor: pointer;
-  background: transparent;
-}
 
 /* ---------- 目录页 ---------- */
 .cover {
@@ -637,7 +628,7 @@ body.hide-fig-no .fig-no-toggle { color: var(--ink-3); border-color: var(--line)
   .pull-quote { font-size: 17px; line-height: 1.85; }
   .lead::first-letter { font-size: 2.8em; }
   .fab { right: 14px; bottom: 16px; width: 42px; height: 42px; }
-  .fig-no-toggle { top: 8px; right: 8px; }
+  .fab-menu { right: 14px; bottom: 66px; }
   .cover { margin: 10px 0 0; padding: 44px 20px 38px; border-radius: 0; border-left: 0; border-right: 0; }
   .cover-title { font-size: 30px; }
   .toc { padding: 0 12px; }
