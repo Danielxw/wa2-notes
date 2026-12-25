@@ -172,18 +172,15 @@
 
 </main>
 
-<button class="fig-no-toggle" id="figNoToggle" type="button" title="显示或隐藏图片编号">编号</button>
-
-<a class="fab" href="index.html" title="返回目录" aria-label="返回目录">
+<div class="fab-menu" id="fabMenu" aria-hidden="true"></div>
+<button class="fab" id="fabMenuBtn" type="button" title="阅读菜单" aria-label="阅读菜单" aria-expanded="false">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M4 6h16M4 12h16M4 18h10"/>
   </svg>
-</a>
+</button>
 
 <div class="lightbox" id="lightbox" aria-hidden="true">
-  <button class="lightbox-close" id="lightboxClose" aria-label="关闭">×</button>
   <img id="lightboxImg" src="" alt="">
-  <div class="lightbox-hint">滚轮放大 · 点击任意处关闭</div>
 </div>
 
 <script src="assets/js/reader.js"></script>
